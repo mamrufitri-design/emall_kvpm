@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="KVPM Mall - Home">KVPM Mall - Home</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-storage-compat.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="top-bar">
+      <div class="top-links">
+        <button class="btn secondary" onclick="location.href='buyer.html'" data-i18n="Pembeli">Pembeli</button>
+        <button class="btn secondary" onclick="location.href='seller.html'" data-i18n="Jadi Penjual">Jadi Penjual</button>
+      </div>
+      <div class="top-actions">
+        <button class="btn secondary small" type="button" data-ui="theme-toggle">Tema: Cerah</button>
+        <button class="btn secondary small" type="button" data-ui="lang-toggle">Bahasa: BM</button>
+      </div>
+    </div>
+    <div class="main-bar">
+      <div class="brand">KVPM Mall</div>
+      <div class="search">
+        <input id="search" placeholder="Cari produk..." data-i18n-placeholder="Cari produk..." />
+      </div>
+      <div class="main-actions">
+        <button id="openCartBtn" class="cart-btn"><span data-i18n="Troli">Troli</span> <span id="cartCount" class="badge">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="buyerSection">
+      <h2 data-i18n="Kedai & Produk">Kedai & Produk</h2>
+      <div id="productsGrid" class="grid"></div>
+    </section>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div id="cartDrawer" class="cart-drawer">
+    <header class="cart-header">
+      <h3 data-i18n="Troli Anda">Troli Anda</h3>
+    </header>
+    <div id="cartItems"></div>
+    <div class="cart-footer">
+      <span><span data-i18n="Total:">Total:</span> <span id="cartTotal">RM 0</span></span>
+      <button id="checkoutBtn" data-i18n="Checkout">Checkout</button>
+    </div>
+  </div>
+
+  <footer>
+    &copy; <span id="year"></span> <span data-i18n="KVPM Mall - Dibangunkan untuk projek. Versi demo sahaja.">KVPM Mall - Dibangunkan untuk projek. Versi demo sahaja.</span>
+  </footer>
+
+  <script src="ui.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="buyer.js"></script>
+</body>
+</html>

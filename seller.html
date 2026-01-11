@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="Penjual - KVPM Mall">Penjual - KVPM Mall</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-storage-compat.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="top-bar">
+      <div class="top-links">
+        <button class="btn secondary" onclick="location.href='index.html'" data-i18n="Log Masuk">Log Masuk</button>
+        <button class="btn secondary" onclick="location.href='buyer.html'" data-i18n="Kembali ke Pembeli">Kembali ke Pembeli</button>
+      </div>
+      <div class="top-actions">
+        <button class="btn secondary small" type="button" data-ui="theme-toggle">Tema: Cerah</button>
+        <button class="btn secondary small" type="button" data-ui="lang-toggle">Bahasa: BM</button>
+      </div>
+    </div>
+    <div class="main-bar">
+      <div class="brand">KVPM Mall</div>
+    </div>
+  </header>
+
+  <main>
+    <section id="sellerSection">
+      <h2 data-i18n="Dashboard Penjual">Dashboard Penjual</h2>
+      <div class="auth-strip">
+        <span id="sellerAuthStatus" class="auth-status" data-i18n="Status: belum log masuk">Status: belum log masuk</span>
+        <button id="sellerLogoutBtn" class="btn secondary small" style="display:none;" data-i18n="Log keluar">Log keluar</button>
+      </div>
+      <p class="muted" data-i18n="Produk yang kehabisan stok akan disembunyikan dari pembeli secara automatik, tetapi anda masih boleh edit dan tambah stok di sini.">Produk yang kehabisan stok akan disembunyikan dari pembeli secara automatik, tetapi anda masih boleh edit dan tambah stok di sini.</p>
+
+      <div class="dashboard-grid">
+        <div class="card profile-card">
+          <h3 data-i18n="Profil Penjual">Profil Penjual</h3>
+          <div class="form-row">
+            <label for="sellerPhone" data-i18n="No. Telefon Penjual">No. Telefon Penjual</label>
+            <input id="sellerPhone" type="tel" placeholder="Contoh: 0123456789" data-i18n-placeholder="Contoh: 0123456789">
+          </div>
+          <div class="form-row">
+            <label for="sellerQrUrl" data-i18n="Pautan QR (pilihan)">Pautan QR (pilihan)</label>
+            <input id="sellerQrUrl" placeholder="https://...">
+          </div>
+          <div class="form-row">
+            <label for="sellerQrFile" data-i18n="Atau muat naik QR penjual">Atau muat naik QR penjual</label>
+            <input id="sellerQrFile" type="file" accept="image/*">
+          </div>
+          <div class="form-row">
+            <label for="sellerReceiptUrl" data-i18n="Pautan muat naik bukti bayaran (Google Drive / Form)">Pautan muat naik bukti bayaran (Google Drive / Form)</label>
+            <input id="sellerReceiptUrl" placeholder="https://...">
+          </div>
+          <button id="saveProfileBtn" class="btn small" data-i18n="Simpan Profil">Simpan Profil</button>
+          <p id="profileStatus" class="muted small"></p>
+        </div>
+
+        <div class="card stats-card">
+          <h3 data-i18n="Ringkasan Jualan">Ringkasan Jualan</h3>
+          <div class="stats-grid">
+            <div class="stat">
+              <span class="muted" data-i18n="Jumlah jualan">Jumlah jualan</span>
+              <strong id="statTotalSales">RM 0.00</strong>
+            </div>
+            <div class="stat">
+              <span class="muted" data-i18n="Jumlah pesanan">Jumlah pesanan</span>
+              <strong id="statTotalOrders">0</strong>
+            </div>
+            <div class="stat">
+              <span class="muted" data-i18n="Purata pesanan">Purata pesanan</span>
+              <strong id="statAvgOrder">RM 0.00</strong>
+            </div>
+            <div class="stat">
+              <span class="muted" data-i18n="Menunggu semakan">Menunggu semakan</span>
+              <strong id="statPending">0</strong>
+            </div>
+            <div class="stat">
+              <span class="muted" data-i18n="Diluluskan">Diluluskan</span>
+              <strong id="statApproved">0</strong>
+            </div>
+            <div class="stat">
+              <span class="muted" data-i18n="Ditolak">Ditolak</span>
+              <strong id="statRejected">0</strong>
+            </div>
+          </div>
+          <p id="statsNote" class="muted small"></p>
+        </div>
+      </div>
+
+      <div class="add-product-card">
+        <h3 data-i18n="Tambah Produk">Tambah Produk</h3>
+        <div class="form-row">
+          <label for="p_name" data-i18n="Nama Produk">Nama Produk</label>
+          <input id="p_name" placeholder="Nama Produk" data-i18n-placeholder="Nama Produk">
+        </div>
+        <div class="form-row">
+          <label for="p_price" data-i18n="Harga (RM)">Harga (RM)</label>
+          <input id="p_price" type="number" min="0" step="0.01" placeholder="Harga (RM)" data-i18n-placeholder="Harga (RM)">
+        </div>
+        <div class="form-row">
+          <label for="p_stock" data-i18n="Stok">Stok</label>
+          <input id="p_stock" type="number" min="0" step="1" placeholder="Stok" data-i18n-placeholder="Stok">
+        </div>
+        <div class="form-row">
+          <label for="p_category" data-i18n="Kategori Troli">Kategori Troli</label>
+          <select id="p_category">
+            <option value="bpp">BPP</option>
+            <option value="bpr">BPR</option>
+            <option value="bpm">BPM</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="p_qr_url" data-i18n="QR Produk (pilihan, jika berbeza)">QR Produk (pilihan, jika berbeza)</label>
+          <input id="p_qr_url" placeholder="Pautan QR penjual untuk produk ini" data-i18n-placeholder="Pautan QR penjual untuk produk ini">
+        </div>
+        <div class="form-row">
+          <label for="p_qr_file" data-i18n="Atau muat naik QR (pilihan)">Atau muat naik QR (pilihan)</label>
+          <input id="p_qr_file" type="file" accept="image/*">
+        </div>
+        <div class="form-row">
+          <label for="p_image_url" data-i18n="Pautan Gambar Produk (pilihan)">Pautan Gambar Produk (pilihan)</label>
+          <input id="p_image_url" placeholder="Pautan Gambar Produk" data-i18n-placeholder="Pautan Gambar Produk">
+        </div>
+        <div class="form-row">
+          <label for="p_image" data-i18n="Gambar Produk">Gambar Produk</label>
+          <input id="p_image" type="file" accept="image/*">
+        </div>
+        <button onclick="addProduct()" class="btn" data-i18n="Tambah Produk">Tambah Produk</button>
+        <p class="muted small" data-i18n="Jika QR produk kosong, sistem akan guna QR profil penjual.">Jika QR produk kosong, sistem akan guna QR profil penjual.</p>
+      </div>
+      <h3 data-i18n="Produk Anda">Produk Anda</h3>
+      <div id="sellerProducts" class="grid"></div>
+
+      <div class="card" id="paymentReviewCard">
+        <div class="analytics-header">
+          <div>
+            <p class="badge-text" data-i18n="Bukti bayaran">Bukti bayaran</p>
+            <h3 data-i18n="Semakan Pembayaran">Semakan Pembayaran</h3>
+          </div>
+          <div class="analytics-actions">
+            <button id="refreshPaymentsBtn" class="btn secondary small" data-i18n="Segarkan">Segarkan</button>
+          </div>
+        </div>
+        <div id="paymentReviewList" class="review-list"></div>
+      </div>
+
+      <div class="card" id="salesCard">
+        <div class="analytics-header">
+          <div>
+            <p class="badge-text" data-i18n="Graf jualan">Graf jualan</p>
+            <h3 data-i18n="Prestasi & Jumlah Jualan">Prestasi & Jumlah Jualan</h3>
+          </div>
+          <div class="analytics-actions">
+            <button id="refreshSalesBtn" class="btn secondary small" data-i18n="Segarkan">Segarkan</button>
+            <button id="printChartBtn" class="btn secondary small" data-i18n="Cetak Graf">Cetak Graf</button>
+          </div>
+        </div>
+        <canvas id="salesChart" height="260"></canvas>
+        <div id="salesSummary" class="muted"></div>
+        <div class="sales-details">
+          <div>
+            <h4 data-i18n="Pecahan Harian">Pecahan Harian</h4>
+            <div id="salesBreakdown" class="sales-breakdown"></div>
+          </div>
+          <div>
+            <h4 data-i18n="Pesanan Terkini">Pesanan Terkini</h4>
+            <div id="recentOrders" class="sales-breakdown"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> <span data-i18n="KVPM Mall - Dibangunkan untuk projek. Versi demo sahaja.">KVPM Mall - Dibangunkan untuk projek. Versi demo sahaja.</span>
+  </footer>
+
+  <script src="ui.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="seller.js"></script>
+</body>
+</html>

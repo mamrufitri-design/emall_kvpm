@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="Admin - KVPM Mall">Admin - KVPM Mall</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-storage-compat.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="top-bar">
+      <div class="top-links">
+        <button class="btn secondary" onclick="location.href='index.html'" data-i18n="Log Masuk">Log Masuk</button>
+        <button class="btn secondary" onclick="location.href='buyer.html'" data-i18n="Pembeli">Pembeli</button>
+        <button class="btn secondary" onclick="location.href='seller.html'" data-i18n="Penjual">Penjual</button>
+      </div>
+      <div class="top-actions">
+        <button class="btn secondary small" type="button" data-ui="theme-toggle">Tema: Cerah</button>
+        <button class="btn secondary small" type="button" data-ui="lang-toggle">Bahasa: BM</button>
+      </div>
+    </div>
+    <div class="main-bar">
+      <div class="brand">KVPM Mall</div>
+    </div>
+  </header>
+
+  <main>
+    <section id="adminSection">
+      <h2 data-i18n="Dashboard Admin">Dashboard Admin</h2>
+      <div class="auth-strip">
+        <span id="adminAuthStatus" class="auth-status" data-i18n="Status: belum log masuk">Status: belum log masuk</span>
+        <button id="adminLogoutBtn" class="btn secondary small" style="display:none;" data-i18n="Log keluar">Log keluar</button>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card">
+          <h3 data-i18n="Urus Jualan">Urus Jualan</h3>
+          <p class="muted" data-i18n="Padam semua rekod jualan (pesanan) tanpa memadam akaun pengguna.">Padam semua rekod jualan (pesanan) tanpa memadam akaun pengguna.</p>
+          <button id="deleteSalesBtn" class="btn danger" data-i18n="Padam Semua Jualan">Padam Semua Jualan</button>
+          <p id="salesDeleteStatus" class="muted small"></p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="Urus Pengguna">Urus Pengguna</h3>
+          <p class="muted" data-i18n="Padam semua pembeli & penjual sahaja. Akaun admin kekal.">Padam semua pembeli & penjual sahaja. Akaun admin kekal.</p>
+          <button id="deleteUsersBtn" class="btn danger" data-i18n="Padam Semua Pengguna">Padam Semua Pengguna</button>
+          <p id="usersDeleteStatus" class="muted small"></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <p class="badge-text" data-i18n="Pengguna">Pengguna</p>
+            <h3 data-i18n="Senarai Pengguna">Senarai Pengguna</h3>
+            <p class="muted small" data-i18n="Senarai pembeli dan penjual yang berdaftar (termasuk kata laluan).">Senarai pembeli dan penjual yang berdaftar (termasuk kata laluan).</p>
+          </div>
+          <button id="refreshUsersBtn" class="btn secondary small" data-i18n="Segarkan">Segarkan</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat">
+            <span class="muted" data-i18n="Pembeli">Pembeli</span>
+            <strong id="countBuyers">0</strong>
+          </div>
+          <div class="stat">
+            <span class="muted" data-i18n="Penjual">Penjual</span>
+            <strong id="countSellers">0</strong>
+          </div>
+          <div class="stat">
+            <span class="muted" data-i18n="Jumlah">Jumlah</span>
+            <strong id="countTotalUsers">0</strong>
+          </div>
+        </div>
+
+        <div id="usersList" class="sales-breakdown"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <p class="badge-text" data-i18n="Item">Item</p>
+            <h3 data-i18n="Senarai Item">Senarai Item</h3>
+            <p class="muted small" data-i18n="Pilih item yang mahu dipadam.">Pilih item yang mahu dipadam.</p>
+          </div>
+          <button id="refreshItemsBtn" class="btn secondary small" data-i18n="Segarkan">Segarkan</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat">
+            <span class="muted" data-i18n="Jumlah item">Jumlah item</span>
+            <strong id="countItems">0</strong>
+          </div>
+        </div>
+        <p id="itemsStatus" class="muted small"></p>
+
+        <div id="itemsGrid" class="grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> <span data-i18n="KVPM Mall - Dibangunkan untuk projek. Versi demo sahaja.">KVPM Mall - Dibangunkan untuk projek. Versi demo sahaja.</span>
+  </footer>
+
+  <script src="ui.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
